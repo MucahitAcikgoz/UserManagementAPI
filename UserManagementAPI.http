@@ -1,0 +1,79 @@
+﻿@UserManagementAPI_HostAddress = http://localhost:5126
+@Token = techhive-secret-token
+
+GET {{UserManagementAPI_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "name": "Mina Kaya",
+  "email": "mina.kaya@techhive.example",
+  "department": "Finance",
+  "isActive": true
+}
+
+###
+
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "name": "Aylin Demir",
+  "email": "aylin.demir@techhive.example",
+  "department": "People Operations",
+  "isActive": true
+}
+
+###
+
+DELETE {{UserManagementAPI_HostAddress}}/api/users/2
+Authorization: Bearer {{Token}}
+
+### Invalid token should return 401
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+Authorization: Bearer invalid-token
+
+### Validation should return 400
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "department": "",
+  "isActive": true
+}
+
+### Missing user should return 404
+
+GET {{UserManagementAPI_HostAddress}}/api/users/999
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+### Error middleware should return JSON 500
+
+GET {{UserManagementAPI_HostAddress}}/api/users/error-test
+Accept: application/json
+Authorization: Bearer {{Token}}
